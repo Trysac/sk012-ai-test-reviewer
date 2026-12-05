@@ -21,7 +21,7 @@ command -v java >/dev/null 2>&1 || { echo "check: java not found" >&2; exit 2; }
 mkdir -p build
 echo "== build"
 kotlinc src/main/kotlin -include-runtime -d build/ai-test-reviewer.jar 2>build/kotlinc-main.log || { cat build/kotlinc-main.log; exit 1; }
-kotlinc src/main/kotlin src/test/kotlin -include-runtime -d build/harness.jar 2>build/kotlinc-test.log || { cat build/kotlinc-test.log; exit 1; }
+kotlinc src/main/kotlin src/test/kotlin/atr/tests/Harness.kt -include-runtime -d build/harness.jar 2>build/kotlinc-test.log || { cat build/kotlinc-test.log; exit 1; }
 
 echo "== harness"
 java -cp build/harness.jar atr.tests.HarnessKt

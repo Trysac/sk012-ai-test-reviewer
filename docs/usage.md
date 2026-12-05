@@ -7,7 +7,7 @@ kotlinc src/main/kotlin -include-runtime -d build/ai-test-reviewer.jar
 java -jar build/ai-test-reviewer.jar --help
 ```
 
-`sh scripts/check.sh` does the same, then builds and runs the test harness (`src/test/kotlin`), checks exit codes, determinism and the lite script. If `kotlinc` is not on `PATH`, the script looks for the runtime and Kotlin compiler bundled with an IntelliJ IDEA install under `C:/Program Files/JetBrains`.
+`java scripts/Check.java` runs the full quality gate (format, lint, tests with coverage, docs). `sh scripts/check.sh` is the legacy kotlinc-only gate; if `kotlinc` is not on `PATH`, it looks for the compiler bundled with an IntelliJ IDEA install under `C:/Program Files/JetBrains`.
 
 ## Command
 
