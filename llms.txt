@@ -1,0 +1,12 @@
+# ai-test-reviewer
+
+> Review AI-generated tests before merging: empty assertions, tautologies, stubbed values asserted back, mocked-away subjects, swallowed failures and unbacked coverage. Kotlin, Java and Go; deterministic and offline. MIT licensed.
+
+## Docs
+
+- [README](README.md): install and usage
+- [Usage](docs/usage.md): command line and exit codes
+- [Rules](docs/rules.md): SK012-R01 to R10
+- [Architecture](docs/ARCHITECTURE.md)
+- [Testing](docs/TESTING.md)
+- [Agent instructions](AGENTS.md)

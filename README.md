@@ -5,11 +5,11 @@ Review AI-generated tests before merging: empty assertions, tautologies, asserti
 ## Install
 
 ```
-sh scripts/check.sh          # builds build/ai-test-reviewer.jar and runs the test harness
+kotlinc src/main/kotlin -include-runtime -d build/ai-test-reviewer.jar
 java -jar build/ai-test-reviewer.jar --version
 ```
 
-Needs `kotlinc` (Kotlin 2.x) and a JDK 17+ on `PATH`. No Gradle, no dependencies beyond the Kotlin standard library.
+Needs `kotlinc` (Kotlin 2.x) and a JDK 21 on `PATH`; no runtime dependencies beyond the Kotlin standard library. The quality gate is `java scripts/Check.java` (see [AGENTS.md](AGENTS.md)).
 
 Lite skill without building anything: copy `skill/ai-test-reviewer/` into your skills folder and run `sh scripts/scan.sh <path>` (R01, R02, R07, also for TypeScript and JavaScript).
 
