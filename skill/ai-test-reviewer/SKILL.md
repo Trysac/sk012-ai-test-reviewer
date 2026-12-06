@@ -1,6 +1,8 @@
 ---
 name: ai-test-reviewer
 description: "Review AI-generated tests for empty assertions, tautologies, tests that only verify mocks and fake coverage. Use when auditing JUnit, Kotest, MockK, Mockito or Go tests before merging."
+metadata:
+  version: "1.0.0"
 ---
 
 # AI Test Reviewer
@@ -12,6 +14,14 @@ Find tests that pass whatever the code does: no assertion, a value compared with
 - "Review the tests the assistant just wrote."
 - "Are these tests real or just coverage?"
 - Before merging a change whose tests were generated, in Kotlin, Java, Go, TypeScript or JavaScript.
+
+## When NOT to use
+
+- Writing new tests from scratch: use go-test-craft for Go, or characterization-tests to pin legacy Java behaviour.
+- Kotest specs: the script does not read them; review those by hand with the rules table.
+- Measuring whether tests catch real bugs: run mutation testing with property-mutation-testing; this review reads test code only.
+- Intermittent failures and flaky suites: use flaky-test-triage.
+- Reviewing the production code under test: this skill looks at assertions and mocks, not at the logic they exercise.
 
 ## Flow
 
